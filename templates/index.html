@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telecom AI Platform — Réinvention Agentique des Processus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">
+    <div class="logo-icon">📡</div>
+    <div>
+      <div class="logo-text">Telecom<span>AI</span> Platform</div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:-2px;">Réinvention Agentique des Processus</div>
+    </div>
+  </div>
+  <div class="header-stats" id="header-stats">
+    <div class="stat-item"><div class="val" id="stat-domains">—</div><div class="lbl">Domaines</div></div>
+    <div class="stat-item"><div class="val" id="stat-processes">—</div><div class="lbl">Processus</div></div>
+    <div class="stat-item"><div class="val" id="stat-activities">—</div><div class="lbl">Activités</div></div>
+    <div class="stat-item"><div class="val" id="stat-agents">—</div><div class="lbl">Agents IA</div></div>
+  </div>
+</header>
+
+<!-- WORKFLOW NAVIGATION -->
+<nav class="workflow-nav">
+  <div class="tab-item active" data-tab="tab-map" onclick="switchTab('tab-map', this)">
+    <span class="tab-num">1</span> Carte des Processus
+  </div>
+  <span class="tab-arrow">›</span>
+  <div class="tab-item" data-tab="tab-detail" onclick="switchTab('tab-detail', this)">
+    <span class="tab-num">2</span> Détail du Processus
+  </div>
+  <span class="tab-arrow">›</span>
+  <div class="tab-item" data-tab="tab-classify" onclick="switchTab('tab-classify', this)">
+    <span class="tab-num">3</span> Classification IA
+  </div>
+  <span class="tab-arrow">›</span>
+  <div class="tab-item" data-tab="tab-graph" onclick="switchTab('tab-graph', this)">
+    <span class="tab-num">4</span> Graphe des Agents
+  </div>
+  <span class="tab-arrow">›</span>
+  <div class="tab-item" data-tab="tab-families" onclick="switchTab('tab-families', this)">
+    <span class="tab-num">5</span> Familles d'Agents
+  </div>
+  <span class="tab-arrow">›</span>
+  <div class="tab-item" data-tab="tab-arch" onclick="switchTab('tab-arch', this)">
+    <span class="tab-num">6</span> Architecture Agentique
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- TAB 1: PROCESS MAP -->
+  <div id="tab-map" class="tab-content active">
+    <div class="page-header">
+      <div class="badge">📋 TM Forum eTOM</div>
+      <h1>Carte des Processus Métier</h1>
+      <p>Vue d'ensemble des domaines et processus selon le référentiel TM Forum eTOM — Cliquez sur un processus pour l'explorer</p>
+    </div>
+    <div class="highlight-bar"></div>
+    <div id="process-map-container">
+      <div class="loading-wrap"><div class="spinner"></div></div>
+    </div>
+  </div>
+
+  <!-- TAB 2: PROCESS DETAIL -->
+  <div id="tab-detail" class="tab-content">
+    <div class="page-header">
+      <div class="badge">🔍 Macro-étapes & Activités</div>
+      <h1>Détail du Processus</h1>
+      <p>Décomposition en macro-étapes et sous-activités — Visualisez la classification IA actuelle</p>
+    </div>
+    <div class="highlight-bar"></div>
+    <div class="process-selector">
+      <label>Processus sélectionné :</label>
+      <select id="detail-process-select" onchange="loadProcessDetail(this.value)">
+        <option value="">— Choisir un processus —</option>
+      </select>
+    </div>
+    <div id="process-detail-container">
+      <div class="empty-state">
+        <div class="empty-icon">🗂️</div>
+        <h3>Sélectionnez un processus</h3>
+        <p>Choisissez un processus dans la carte ou dans le menu ci-dessus pour voir le détail de ses étapes et activités.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: AI CLASSIFICATION -->
+  <div id="tab-classify" class="tab-content">
+    <div class="page-header">
+      <div class="badge">🤖 Classification IA</div>
+      <h1>Classification des Activités par IA</h1>
+      <p>Pour chaque activité, définissez si elle peut être réalisée par IA Générative, IA Agentique ou nécessite une intervention Humaine</p>
+    </div>
+    <div class="highlight-bar"></div>
+
+    <div class="process-selector">
+      <label>Processus à classifier :</label>
+      <select id="classify-process-select" onchange="loadClassification(this.value)">
+        <option value="">— Choisir un processus —</option>
+      </select>
+    </div>
+
+    <div id="distribution-container"></div>
+    <div id="classify-container">
+      <div class="empty-state">
+        <div class="empty-icon">🤖</div>
+        <h3>Sélectionnez un processus</h3>
+        <p>Choisissez un processus pour classifier ses activités et définir le niveau d'automatisation par IA.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: AGENT GRAPH -->
+  <div id="tab-graph" class="tab-content">
+    <div class="page-header">
+      <div class="badge">🕸️ Réseau d'Agents</div>
+      <h1>Graphe des Agents IA</h1>
+      <p>Visualisation du réseau d'agents identifiés et de leurs interactions — Force-directed graph D3.js</p>
+    </div>
+    <div class="highlight-bar"></div>
+
+    <div class="graph-legend" id="graph-legend"></div>
+    <div class="graph-controls" id="graph-controls">
+      <span style="font-size:12px;color:var(--text-muted);font-weight:600;">FILTRER PAR TYPE :</span>
+      <button class="graph-filter-btn active" onclick="filterGraph('all', this)">Tous</button>
+      <button class="graph-filter-btn" onclick="filterGraph('super_orchestrator', this)">Super Orchestrateur</button>
+      <button class="graph-filter-btn" onclick="filterGraph('orchestrator', this)">Orchestrateurs</button>
+      <button class="graph-filter-btn" onclick="filterGraph('specialized', this)">Spécialisés</button>
+      <button class="graph-filter-btn" onclick="filterGraph('utility', this)">Utilitaires</button>
+    </div>
+    <svg id="agent-graph-svg" height="580"></svg>
+    <div class="d3-tooltip" id="d3-tooltip"></div>
+  </div>
+
+  <!-- TAB 5: AGENT FAMILIES -->
+  <div id="tab-families" class="tab-content">
+    <div class="page-header">
+      <div class="badge">👨‍👩‍👧‍👦 Familles d'Agents</div>
+      <h1>Familles d'Agents IA</h1>
+      <p>Regroupement des agents par domaine fonctionnel et niveau d'orchestration</p>
+    </div>
+    <div class="highlight-bar"></div>
+    <div id="families-container">
+      <div class="loading-wrap"><div class="spinner"></div></div>
+    </div>
+  </div>
+
+  <!-- TAB 6: AGENTIC ARCHITECTURE -->
+  <div id="tab-arch" class="tab-content">
+    <div class="page-header">
+      <div class="badge">🏗️ Architecture Agentique</div>
+      <h1>Architecture Agentique Suggérée</h1>
+      <p>Orchestrateurs, super-agents et agents utilitaires — Mapping avec les processus métier</p>
+    </div>
+    <div class="highlight-bar"></div>
+    <div id="arch-stats-grid" class="arch-stats-grid"></div>
+    <div class="arch-wrapper">
+      <svg id="arch-svg"></svg>
+    </div>
+    <div id="mapping-container"></div>
+  </div>
+
+</main>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
