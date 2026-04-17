@@ -1028,6 +1028,7 @@ def api_stats():
 # ==================== MAIN ====================
 if __name__ == '__main__':
     init_db()
+    port = int(os.getenv("PORT", 5000))
     print("\nTelecom AI Platform demarree")
-    print("Acces local : http://localhost:5000\n")
-    app.run(debug=True, port=5000)
+    print(f"Acces local : http://localhost:{port}\n")
+    app.run(host="0.0.0.0", port=port, debug=True)
